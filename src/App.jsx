@@ -14,7 +14,22 @@ import { TMDB_GENRES } from './constants/tmdbGenres';
 
 function App() {
 
-    const { movies, toggleFavorite, addMovie, addComment, editComment, deleteComment, setRating, deleteMovie } = useMovies();
+    const { movies, loading, error, toggleFavorite, addMovie, addComment, editComment, deleteComment, setRating, deleteMovie } = useMovies();
+
+    if (loading) return (
+        <div className="app-loading">
+            <i className="fas fa-film"></i>
+            <p>Loading your library...</p>
+        </div>
+    );
+
+    if (error) return (
+        <div className="app-loading">
+            <i className="fas fa-exclamation-circle"></i>
+            <p>Could not connect to server.</p>
+            <p>Make sure the API and Docker are running.</p>
+        </div>
+    );
 
     const [isDarkMode, setIsDarkMode] = useState(localStorage.getItem('theme') === 'dark');
     const [activeTab, setActiveTab]  = useState('all');

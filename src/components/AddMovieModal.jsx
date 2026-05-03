@@ -6,7 +6,6 @@ function AddMovieModal({ onClose, onAdd, TMDB_GENRES }) {
 
     const handleAdd = (item) => {
         const movie = {
-            id: Date.now(),
             title: item.title || item.name,
             rating: null,
             genre: TMDB_GENRES[item.genre_ids?.[0]] || "Unknown",
@@ -17,7 +16,6 @@ function AddMovieModal({ onClose, onAdd, TMDB_GENRES }) {
             isFavorite: false,
             comments: []
         };
-
         onAdd(movie);
         handleClose();
     };
