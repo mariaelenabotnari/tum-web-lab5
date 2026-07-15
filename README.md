@@ -1,4 +1,4 @@
-# Laboratory Work Nr. 6
+# Cinetrack Frontend
 
 ## Description
 
